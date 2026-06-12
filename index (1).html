@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concurso Agrinho 2026</title>
+    <style>
+        /* Reset de Estilos */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --verde-principal: #2e7d32;
+            --verde-claro: #4caf50;
+            --laranja: #ff9800;
+            --branco: #ffffff;
+            --cinza-claro: #f4f7f6;
+            --texto-escuro: #333333;
+        }
+
+        body {
+            background-color: var(--cinza-claro);
+            color: var(--texto-escuro);
+            line-height: 1.6;
+        }
+
+        /* Cabeçalho / Navbar */
+        header {
+            background-color: var(--verde-principal);
+            color: var(--branco);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: var(--laranja);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a {
+            color: var(--branco);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--laranja);
+        }
+
+        /* Seção Hero (Banner Principal) */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--branco);
+            padding: 0 1rem;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+        }
+
+        .btn-cta {
+            background-color: var(--laranja);
+            color: var(--branco);
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .btn-cta:hover {
+            background-color: #e68a00;
+            transform: scale(1.05);
+        }
+
+        /* Seções de Conteúdo */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--verde-principal);
+            margin-bottom: 3rem;
+            font-size: 2.2rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--laranja);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Sobre o Projeto */
+        .sobre-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--branco);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--verde-claro);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: var(--verde-principal);
+            margin-bottom: 1rem;
+        }
+
+        /* Formulário de Inscrição */
+        .inscricao-section {
+            background-color: var(--branco);
+            border-radius: 8px;
+            padding: 3rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--verde-claro);
+        }
+
+        .btn-submit {
+            background-color: var(--verde-principal);
+            color: var(--branco);
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--verde-claro);
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #222;
+            color: #ccc;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsividade Básica */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+            }
+            nav ul {
+                margin-top: 1rem;
+            }
+            nav ul li {
+                margin: 0 1rem;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <h1>Concurso <span>Agrinho</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#categorias">Categorias</a></li>
+                    <li><a href="#inscricao">Inscrição</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h2>Sustentabilidade no Campo e na Escola</h2>
+        <p>Participe do maior programa de responsabilidade social do campo, conectando a educação e o futuro do nosso planeta.</p>
+        <a href="#inscricao" class="btn-cta">Inscreva seu Projeto</a>
+    </section>
+
+    <section id="sobre" class="container">
+        <h2 class="section-title">Sobre o Programa</h2>
+        <div class="sobre-cards">
+            <div class="card">
+                <h3>O que é?</h3>
+                <p>O Agrinho é um programa que leva informações sobre cidadania, saúde, segurança pessoal e ambiental a milhares de alunos da rede pública e privada.</p>
+            </div>
+            <div class="card">
+                <h3>Objetivo</h3>
+                <p>Incentivar a prática pedagógica através de projetos que transformem a realidade local, promovendo hábitos sustentáveis e o respeito ao meio ambiente.</p>
+            </div>
+            <div class="card">
+                <h3>Premiação</h3>
+                <p>Alunos, professores e escolas que desenvolverem os melhores trabalhos e relatórios pedagógicos serão premiados em nível regional e estadual.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="inscricao" class="container" style="background-color: #f0f4f1; max-width: 100%; padding: 4rem 1rem;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">Formulário de Inscrição</h2>
+            <div class="inscricao-section">
+                <form action="#" method="POST" onsubmit="alert('Inscrição simulada com sucesso!'); return false;">
+                    <div class="form-group">
+                        <label for="nome">Nome Completo do Aluno/Professor:</label>
+                        <input type="text" id="nome" name="nome" required placeholder="Digite o nome completo">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">E-mail de Contato:</label>
+                        <input type="email" id="email" name="email" required placeholder="exemplo@escola.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="escola">Nome da Escola:</label>
+                        <input type="text" id="escola" name="escola" required placeholder="Nome da instituição de ensino">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="categoria">Categoria do Projeto:</label>
+                        <select id="categoria" name="categoria" required>
+                            <option value="">Selecione uma opção</option>
+                            <option value="desenho">Desenho (Educação Infantil / 1º ano)</option>
+                            <option value="redacao">Redação (Ensino Fundamental)</option>
+                            <option value="experiencia">Experiência Pedagógica (Professor)</option>
+                            <option value="escola">Escola Agrinho</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="resumo">Breve Resumo do Projeto:</label>
+                        <textarea id="resumo" name="resumo" rows="5" required placeholder="Descreva em poucas linhas a ideia principal do seu trabalho..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Enviar Inscrição</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Concurso Agrinho. Desenvolvido para fins educacionais e simulados no VS Code.</p>
+    </footer>
+
+</body>
+</html>
